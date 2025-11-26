@@ -1,0 +1,46 @@
+{
+  "name": "genx",
+  "displayName": "genx",
+  "description": "Company Copilot Autocomplete is an AI-assisted code completion extension designed specifically for your organization’s internal workflows, coding standards, and private repositories.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.106.1"
+  },
+  "categories": [
+    "Other"
+  ],
+ "activationEvents": [
+    "onStartupFinished",
+    "onCommand:genx.toggle",
+    "onLanguage:javascript"
+],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+    {
+      "command": "genx.toggle",
+      "title": "GenX: Toggle AI"
+    }
+    ],
+    "keybindings": [
+      {
+        "command": "genx.smartTab",
+        "key": "",
+        "when": "editorTextFocus && !suggestWidgetVisible"
+      }
+    ]
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.106.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "eslint": "^9.39.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+} 
